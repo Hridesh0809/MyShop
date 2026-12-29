@@ -1,0 +1,21 @@
+# Frontend
+node_modules/
+dist/
+
+# Go
+*.exe
+*.test
+*.out
+backend/tmp/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Logs, editor and OS files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
