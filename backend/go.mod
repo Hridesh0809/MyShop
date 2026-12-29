@@ -1,4 +1,4 @@
-module github.com/Hridesh0809/shop/backend
+module github.com/Hridesh0809/MyShop/backend
 
 go 1.27.4
 
