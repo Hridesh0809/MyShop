@@ -29,5 +29,13 @@ services:
     ports: ["5173:5173"]
     depends_on: [api]
 
+  migration:
+    image: migrate/migrate
+    volumes: ["./backend/migrations:/migrations"]
+    command: ["-path", "/migrations", "-database", "postgres://shop:shop@db:5432/shop?sslmode=disable", "up"]
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
