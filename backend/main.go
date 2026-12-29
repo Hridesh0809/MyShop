@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/Hridesh0809/MyShop/backend/internal/products"
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -25,5 +26,8 @@ func main() {
 		}
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
+
+	r.GET("/api/products", products.List(db))
+
 	log.Fatal(r.Run(":8080"))
 }

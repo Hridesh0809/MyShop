@@ -1,17 +1,31 @@
 import {useEffect, useState } from 'react'
 
+type Product = {id: number, name: string, description: string, pricePaise:number, stock:number}
+
 export default function App(){
   
-  const [status, setStatus] = useState('Checking...')
+  const [products, setProducts] = useState<Product[]>([])
+  const [error, setError] = useState('')
 
   useEffect(() =>
   {
-    fetch('api/health')
-    .then(res => res.json())
-    .then(data => setStatus(data.status))
-    .catch(() => setStatus('API not reachable'))
+    fetch('api/products')
+    .then(res => {
+        if (!res.ok) throw new Error()
+        return res.json()
+      })
+      .then(setProducts)
+      .catch(() => setError('Could not load products'))
   }, [])
 
-  return <h1>API status: {status}</h1>
+  if (error) return <p>{error}</p>
+
+  return (
+    <ul>
+      {products.map(p => (
+        <li key={p.id}>{p.name}: ₹{(p.pricePaise / 100).toFixed(2)} (stock {p.stock})</li>
+      ))}
+    </ul>
+  )
 
 }
